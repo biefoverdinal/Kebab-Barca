@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kebab Barca — Asal Usul Kebab, Burger &amp; Roti Bakar</title>
+    <meta name="description" content="Kenali asal usul kebab, burger, dan roti bakar — serta profil pemilik dan pengelola Kebab Barca, Aie Pacah, Kota Padang.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="about.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="profile">
+        <img src="assets/Logo.png" alt="Logo Kebab Barca">
+        <h1>Kebab Barca</h1>
+        <p>"Kebabnya Sang Juara"</p>
+        <a class="website-btn" href="index.html">← Kembali ke Beranda</a>
+    </div>
+
+    <section class="about-hero">
+        <h2>Asal Usul Hidangan Kami</h2>
+        <p>Sebelum sampai ke tangan Anda dalam balutan rasa khas juara, kebab, burger, dan roti bakar punya cerita perjalanan panjang lintas benua. Berikut kisah singkatnya.</p>
+    </section>
+
+    <div class="story-feed">
+
+        <!-- Bubble 1 — kiri -->
+        <div class="story-card">
+            <div class="story-bubble">
+                <div class="story-img-wrap">
+                    <span class="story-badge">🔥 Favorit</span>
+                    <img src="assets/kebab.jpg" alt="Kebab Original">
+                </div>
+                <div class="story-body">
+                    <h3>🌯 Kebab</h3>
+                    <p>Kebab berasal dari kawasan Timur Tengah dan Asia Barat, dengan akar tradisi memanggang daging yang sudah dikenal sejak ratusan tahun lalu di wilayah Persia dan Turki. Nama "kebab" sendiri diyakini berasal dari bahasa Persia yang berarti "memanggang" atau "menggoreng daging".</p>
+                    <p>Versi yang kini populer di seluruh dunia — digulung bersama sayuran dan saus dalam kulit tortilla renyah — mulai menyebar ke Eropa melalui para pedagang pada abad ke-20, lalu beradaptasi dengan lidah lokal termasuk Indonesia.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bubble 2 — kanan -->
+        <div class="story-card">
+            <div class="story-bubble">
+                <div class="story-img-wrap">
+                    <span class="story-badge">⭐ Best Seller</span>
+                    <img src="assets/burger.jpg" alt="Burger Original">
+                </div>
+                <div class="story-body">
+                    <h3>🍔 Burger</h3>
+                    <p>Burger modern dipercaya berkembang di Amerika Serikat pada akhir abad ke-19, terinspirasi dari hidangan daging cincang ala Hamburg, Jerman, yang dibawa oleh para imigran Eropa. Daging dipanggang lalu disisipkan di antara roti bundar — bentuk yang kita kenal hingga sekarang.</p>
+                    <p>Popularitasnya meledak seiring berkembangnya restoran cepat saji pada abad ke-20, menjadikannya simbol kuliner praktis yang mendunia.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bubble 3 — kiri -->
+        <div class="story-card">
+            <div class="story-bubble">
+                <div class="story-img-wrap">
+                    <span class="story-badge">🌙 Cemilan Malam</span>
+                    <img src="assets/Roti_Bakar.png" alt="Roti Bakar">
+                </div>
+                <div class="story-body">
+                    <h3>🍞 Roti Bakar</h3>
+                    <p>Tradisi memanggang roti di atas api sudah dikenal sejak peradaban kuno sebagai cara sederhana mengawetkan dan menghangatkan roti. Di Indonesia, roti bakar berkembang menjadi hidangan jalanan yang khas, terutama populer sebagai menu malam di berbagai kota — termasuk Padang.</p>
+                    <p>Garing di luar, lembut di dalam — teman setia untuk malam santai khas Kebab Barca.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Profil Owner -->
+    <section class="owner-section">
+        <div class="owner-photo-wrap">
+            <img src="assets/Galeri3.jpg" alt="Foto Dika Hariyanto, Owner Kebab Barca" class="owner-photo">
+        </div>
+        <div class="owner-info">
+            <span class="owner-tag">Owner &amp; Pendiri</span>
+            <h3>Dika Hariyanto</h3>
+            <p class="owner-desc">Latar belakang keilmuan Manajemen dan Sumber Daya Manusia (SDM) dari UIN Imam Bonjol Padang. Mendirikan Kebab Barca dengan semangat menghadirkan kuliner malam berkualitas juara bagi warga Padang.</p>
+            <div class="owner-meta">
+                <div class="owner-meta-item">
+                    <span class="meta-label">Nama Usaha</span>
+                    <span class="meta-value">Kebab Barca</span>
+                </div>
+                <div class="owner-meta-item">
+                    <span class="meta-label">Pengelola</span>
+                    <span class="meta-value">Tim Admin &amp; Tim Packing</span>
+                </div>
+                <div class="owner-meta-item">
+                    <span class="meta-label">Lokasi</span>
+                    <span class="meta-value">Jl. Maransi No.19, Aie Pacah, Kota Padang</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        © 2026 Kebab Barca · Dibuat dengan 🌯 di Padang
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+/* ── Scroll animation: slide + scale dari kiri/kanan, mengecil saat keluar ── */
+(function () {
+  const cards  = document.querySelectorAll('.story-card');
+  const owner  = document.querySelector('.owner-section');
+  const all    = [...cards, owner].filter(Boolean);
+
+  // Delay bertahap antar card supaya terasa lebih hidup
+  cards.forEach((el, i) => {
+    el.style.transitionDelay = '0s'; // reset — delay hanya saat pertama visible
+  });
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const el = entry.target;
+
+        if (entry.isIntersecting) {
+          // Sedikit delay supaya tiap card terasa "berurutan" saat pertama load
+          const idx = [...all].indexOf(el);
+          const alreadySeen = el.dataset.seen;
+          if (!alreadySeen) {
+            el.style.transitionDelay = (idx * 0.08) + 's';
+            el.dataset.seen = '1';
+          } else {
+            el.style.transitionDelay = '0s';
+          }
+
+          el.classList.remove('is-above');
+          el.classList.add('is-visible');
+
+        } else {
+          el.style.transitionDelay = '0s';
+          el.classList.remove('is-visible');
+
+          const rect = el.getBoundingClientRect();
+          if (rect.top < 0) {
+            // Sudah lewat ke atas
+            el.classList.add('is-above');
+          } else {
+            el.classList.remove('is-above');
+          }
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+  );
+
+  all.forEach((el) => io.observe(el));
+})();
+</script>
+
+</body>
+</html>

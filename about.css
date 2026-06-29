@@ -1,0 +1,418 @@
+/* ============================================
+   Kebab Barca — about.css
+   Chat bubble zigzag + foto samping teks (kiri/kanan)
+   + animasi scroll cinematic
+   ============================================ */
+
+.about-hero {
+  text-align: center;
+  padding: 8px 6px 32px;
+}
+
+.about-hero h2 {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 5vw, 26px);
+  font-weight: 700;
+  background: linear-gradient(180deg, #FFFFFF, var(--gold-soft) 70%, var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about-hero p {
+  margin: 0 auto;
+  max-width: 56ch;
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+/* ---------- Feed ---------- */
+.story-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+
+/* ---------- Card wrapper ---------- */
+.story-card {
+  display: flex;
+  max-width: 94%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Kiri — ganjil */
+.story-card:nth-child(odd) {
+  align-self: flex-start;
+  transform: translateX(-60px) scale(0.82);
+}
+
+/* Kanan — genap */
+.story-card:nth-child(even) {
+  align-self: flex-end;
+  transform: translateX(60px) scale(0.82);
+}
+
+/* MASUK */
+.story-card.is-visible {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  transition:
+    opacity   0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* KELUAR KE ATAS */
+.story-card.is-above {
+  opacity: 0;
+  transition:
+    opacity   0.32s ease,
+    transform 0.32s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.story-card:nth-child(odd).is-above  { transform: translateX(-40px) scale(0.75); }
+.story-card:nth-child(even).is-above { transform: translateX(40px)  scale(0.75); }
+
+/* ---------- Bubble ---------- */
+.story-bubble {
+  flex: 1;
+  display: flex;               /* foto + teks berdampingan */
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.14);
+  border-top-color: rgba(255,255,255,0.34);
+  box-shadow:
+    var(--shadow-soft),
+    inset 0 1px 0 rgba(255,255,255,0.24);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  overflow: visible;           /* supaya kotak foto tidak terpotong */
+  position: relative;
+  transition: box-shadow 0.3s ease;
+}
+
+.story-bubble:hover {
+  box-shadow:
+    var(--shadow-deep),
+    inset 0 1px 0 rgba(255,255,255,0.3),
+    0 0 0 1.5px rgba(255,201,74,0.35);
+}
+
+/* Ekor bubble kiri */
+.story-card:nth-child(odd) .story-bubble::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: -8px;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-right: 9px solid rgba(255,255,255,0.09);
+}
+
+/* Ekor bubble kanan */
+.story-card:nth-child(even) .story-bubble::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  right: -8px;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 9px solid rgba(255,255,255,0.09);
+}
+
+/* ---------- Kotak Foto Produk ---------- */
+.story-img-wrap {
+  flex-shrink: 0;
+
+  /*
+   * Tinggi stretch ikuti bubble, lebar = tinggi via aspect-ratio 1:1
+   * → selalu kotak sempurna seberapa panjang pun teksnya
+   */
+  align-self: stretch;
+  aspect-ratio: 1 / 1;
+  width: auto;
+  min-width: 120px;
+  max-width: 240px;
+
+  position: relative;
+  background: #1a1a1a;
+  border-radius: 14px;
+  margin: 10px;
+  padding: 0;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.45),
+    0 1px 4px rgba(0, 0, 0, 0.25);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: none;
+
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.story-bubble:hover .story-img-wrap {
+  box-shadow:
+    0 6px 22px rgba(0, 0, 0, 0.45),
+    0 0 0 2px rgba(255, 201, 74, 0.45);
+  transform: scale(1.04);
+}
+
+.story-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;           /* ikuti radius kotak */
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.story-bubble:hover .story-img-wrap img {
+  transform: scale(1.07);
+}
+
+/* Badge di atas foto */
+.story-badge {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(15,12,8,0.70);
+  border: 1px solid rgba(255,255,255,0.20);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--gold-soft);
+  letter-spacing: 0.3px;
+  z-index: 2;
+}
+
+/* ---------- Foto kiri (bubble ganjil) ---------- */
+.story-card:nth-child(odd) .story-img-wrap {
+  order: -1;   /* foto di kiri */
+}
+
+/* ---------- Foto kanan (bubble genap) ---------- */
+.story-card:nth-child(even) .story-img-wrap {
+  order: 1;    /* foto di kanan */
+}
+
+/* ---------- Teks ---------- */
+.story-body {
+  flex: 1;
+  padding: clamp(14px, 3.5vw, 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.story-body h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold-soft);
+}
+
+.story-body p {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+
+.story-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Owner section ---------- */
+.owner-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  margin-top: 20px;
+  margin-bottom: 16px;
+  padding: clamp(24px, 6vw, 36px);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--glass-fill), rgba(255,255,255,0.03));
+  border: 1px solid var(--glass-border);
+  border-top-color: rgba(255,255,255,0.4);
+  box-shadow: var(--shadow-deep), inset 0 1px 0 rgba(255,255,255,0.3);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+
+  opacity: 0;
+  transform: translateY(40px) scale(0.9);
+  will-change: transform, opacity;
+}
+
+.owner-section.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity   0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.owner-section.is-above {
+  opacity: 0;
+  transform: translateY(-20px) scale(0.88);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.owner-photo-wrap { flex-shrink: 0; }
+
+.owner-photo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  outline: 2px solid rgba(255,201,74,0.25);
+  outline-offset: 4px;
+  box-shadow: var(--shadow-soft), 0 0 20px rgba(255,201,74,0.35);
+}
+
+.owner-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255,201,74,0.12);
+  border: 1px solid rgba(255,201,74,0.3);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--gold-soft);
+  text-transform: uppercase;
+}
+
+.owner-info h3 {
+  margin: 0 0 10px;
+  font-size: clamp(19px, 5vw, 23px);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.owner-desc {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text-dim);
+  max-width: 52ch;
+}
+
+.owner-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 20px;
+  margin-top: 8px;
+}
+
+.owner-meta-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.meta-label { color: var(--text-faint); font-weight: 500; }
+.meta-value { color: var(--text); font-weight: 600; text-align: right; }
+
+/* ---------- Responsive ---------- */
+@media (min-width: 560px) {
+  .owner-section {
+    flex-direction: row;
+    text-align: left;
+    align-items: flex-start;
+  }
+  .owner-meta-item { font-size: 13.5px; }
+}
+
+@media (min-width: 600px) {
+  .story-card { max-width: 78%; }
+}
+
+/* ── MOBILE: gambar di atas, teks di bawah ── */
+@media (max-width: 520px) {
+
+  /* Card full lebar */
+  .story-card {
+    max-width: 100%;
+  }
+
+  /* Bubble jadi kolom vertikal */
+  .story-bubble {
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Foto SELALU di atas (order: -1) untuk semua card */
+  .story-card:nth-child(odd)  .story-img-wrap,
+  .story-card:nth-child(even) .story-img-wrap {
+    order: -1;
+  }
+
+  /* Foto: lebar penuh bubble, tinggi tetap kotak via aspect-ratio */
+  .story-img-wrap {
+    align-self: stretch !important;
+    width: 100% !important;
+    min-width: unset !important;
+    max-width: unset !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;         /* landscape di mobile biar keliatan lebih besar */
+    margin: 0 !important;
+    border-radius: 14px 14px 0 0; /* bulat hanya di atas */
+  }
+
+  .story-img-wrap img {
+    border-radius: 14px 14px 0 0;
+  }
+
+  /* Ekor bubble sembunyikan di mobile */
+  .story-card:nth-child(odd)  .story-bubble::after,
+  .story-card:nth-child(even) .story-bubble::after {
+    display: none;
+  }
+
+  /* Badge di pojok kiri bawah foto */
+  .story-badge {
+    bottom: 8px;
+    left: 12px;
+    transform: none;
+  }
+
+  .story-body {
+    padding: 14px 16px 18px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 360px) {
+  .story-img-wrap {
+    width: 120px !important;
+    height: 120px;
+  }
+  .story-body p { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-card,
+  .owner-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
